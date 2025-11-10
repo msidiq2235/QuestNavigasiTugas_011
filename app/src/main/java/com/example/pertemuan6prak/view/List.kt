@@ -1,6 +1,8 @@
 package com.example.pertemuan6prak.view
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -26,8 +28,16 @@ fun List(navController: NavController, pesertaList: List<FormData>) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .padding(horizontal = 16.dp)
         ) {
-
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(pesertaList) { peserta ->
+                    ParticipantCard(peserta = peserta)
+                }
+            }
         }
     }
 }
