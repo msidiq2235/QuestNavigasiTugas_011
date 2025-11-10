@@ -33,5 +33,23 @@ fun Beranda(navController: NavController) {
             modifier = Modifier.size(200.dp),
             contentScale = ContentScale.Fit
         )
+
+        Text(
+            text = "Mobile Application Form",
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(top = 8.dp, bottom = 16.dp)
+        )
+
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = "Muhammad Sidiq",
+                style = MaterialTheme.typography.bodyMedium
+            )
+            Text(
+                text = "20230140011",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
