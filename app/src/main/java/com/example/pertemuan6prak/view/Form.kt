@@ -7,21 +7,23 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Form(navController: NavController) {
     var nama by remember { mutableStateOf("") }
@@ -29,10 +31,12 @@ fun Form(navController: NavController) {
     val radioOptions = listOf("Laki-laki", "Perempuan")
     var jenisKelamin by remember { mutableStateOf("") }
 
+    val statusOptions = listOf("Lajang", "Kawin", "Cerai")
+    var isStatusDropdownExpanded by remember { mutableStateOf(false) }
+    var statusPerkawinan by remember { mutableStateOf("") }
+
     Scaffold(
-        topBar = {
-            TopAppBar(title = { Text("Formulir Pendaftaran") })
-        }
+        topBar = { TopAppBar(title = { Text("Formulir Pendaftaran") }) }
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -60,6 +64,38 @@ fun Form(navController: NavController) {
                             RadioButton(selected = (text == jenisKelamin), onClick = { jenisKelamin = text })
                             Text(text = text)
                         }
+                    }
+                }
+            }
+
+            ExposedDropdownMenuBox(
+                expanded = isStatusDropdownExpanded,
+                onExpandedChange = { isStatusDropdownExpanded = !isStatusDropdownExpanded }
+            ) {
+                OutlinedTextField(
+                    value = statusPerkawinan,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text("STATUS PERKAWINAN") },
+                    trailingIcon = {
+                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = isStatusDropdownExpanded)
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .menuAnchor()
+                )
+                ExposedDropdownMenu(
+                    expanded = isStatusDropdownExpanded,
+                    onDismissRequest = { isStatusDropdownExpanded = false }
+                ) {
+                    statusOptions.forEach { option ->
+                        DropdownMenuItem(
+                            text = { Text(option) },
+                            onClick = {
+                                statusPerkawinan = option
+                                isStatusDropdownExpanded = false
+                            }
+                        )
                     }
                 }
             }
