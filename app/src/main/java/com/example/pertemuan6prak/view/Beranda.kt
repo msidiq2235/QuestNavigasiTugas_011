@@ -18,5 +18,9 @@ fun Beranda(navController: NavController) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceAround
     ) {
+        Text(
+            text = "Selamat Datang",
+            style = MaterialTheme.typography.headlineMedium
+        )
     }
 }
