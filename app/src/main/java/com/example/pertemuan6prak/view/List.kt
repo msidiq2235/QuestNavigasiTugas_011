@@ -56,3 +56,19 @@ fun List(navController: NavController, pesertaList: List<FormData>) {
         }
     }
 }
+
+@Composable
+fun ParticipantCard(peserta: FormData) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            InfoRow(label = "NAMA LENGKAP", value = peserta.nama)
+            InfoRow(label = "JENIS KELAMIN", value = peserta.gender)
+            InfoRow(label = "STATUS PERKAWINAN", value = peserta.status)
+            InfoRow(label = "ALAMAT", value = peserta.alamat)
+        }
+    }
+}
+
