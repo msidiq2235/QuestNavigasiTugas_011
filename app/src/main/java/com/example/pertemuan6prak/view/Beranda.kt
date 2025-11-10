@@ -2,16 +2,17 @@ package com.example.pertemuan6prak.view
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.pertemuan6prak.R
+import com.example.pertemuan6prak.Screen
 
 @Composable
 fun Beranda(navController: NavController) {
@@ -50,6 +51,15 @@ fun Beranda(navController: NavController) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+
+        Button(
+            onClick = { navController.navigate(Screen.ListDaftar.route) },
+            modifier = Modifier
+                .width(280.dp)
+                .height(50.dp)
+        ) {
+            Text(text = "Masuk", fontSize = 18.sp)
         }
     }
 }
