@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.pertemuan6prak.Screen
 import com.example.pertemuan6prak.data.FormData
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,6 +37,20 @@ fun List(navController: NavController, pesertaList: List<FormData>) {
             ) {
                 items(pesertaList) { peserta ->
                     ParticipantCard(peserta = peserta)
+                }
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 16.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                Button(onClick = { navController.popBackStack() }) {
+                    Text(text = "Beranda")
+                }
+                Button(onClick = { navController.navigate(Screen.FormPendaftaran.route) }) {
+                    Text(text = "Formulir")
                 }
             }
         }
