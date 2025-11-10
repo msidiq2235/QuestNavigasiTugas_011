@@ -3,25 +3,25 @@ package com.example.pertemuan6prak.data
 object DataPeserta {
     val list = listOf(
         FormData(
-            nama = "Asroni Sukirman",
+            nama = "Brody",
             gender = "Laki - Laki",
             status = "Cerai",
             alamat = "Sleman"
         ),
         FormData(
-            nama = "Aprilia Kurnianti",
+            nama = "Miya",
             gender = "Perempuan",
             status = "Lajang",
             alamat = "Bantul"
         ),
         FormData(
-            nama = "Haris Setyawan",
+            nama = "Alucard",
             gender = "Laki - Laki",
             status = "Kawin",
             alamat = "Jogja"
         ),
         FormData(
-            nama = "Dwijoko Purbohadi",
+            nama = "Bruno",
             gender = "Laki - Laki",
             status = "Lajang",
             alamat = "Bantul"
