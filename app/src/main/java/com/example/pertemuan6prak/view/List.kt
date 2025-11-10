@@ -1,2 +1,33 @@
 package com.example.pertemuan6prak.view
 
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import com.example.pertemuan6prak.data.FormData
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun List(navController: NavController, pesertaList: List<FormData>) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("List Daftar Peserta") },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface
+                )
+            )
+        }
+    ) { paddingValues ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+        ) {
+
+        }
+    }
+}
